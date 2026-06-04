@@ -53,7 +53,7 @@ def admin_required(f):
 def login():
     error = ""
     if request.method == 'POST':
-        # HTML ফর্মে input name যাই থাকুক না কেন (identity, phone, বা phone_or_email), এটি ডাটা রিসিভ করবে
+      
         identity = request.form.get('identity') or request.form.get('phone') or request.form.get('phone_or_email')
         password = request.form.get('password')
         
@@ -329,7 +329,7 @@ def manage_orders():
         note     = request.form['staff_note']
         status   = request.form['status'] 
 
-        # এখানে 'staff_note' কলামের সঠিক নাম ব্যবহার করা হয়েছে
+        
         cursor.execute(
             "UPDATE orders SET status=%s, staff_note=%s WHERE id=%s",
             (status, note, order_id)
@@ -397,4 +397,5 @@ def manage_projects():
     return render_template('manage_projects.html', projects=projects)
 
 if __name__ == '__main__':
+
     app.run(debug=True, host='0.0.0.0', port=5000)
