@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StockManager{% endblock %}</title>
+    {% block css %}{% endblock %}
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div style="padding:12px 20px; background:{% if category=='success' %}#dcfce7{% else %}#fee2e2{% endif %}; color:{% if category=='success' %}#16a34a{% else %}#dc2626{% endif %}; font-weight:bold; text-align:center;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</body>
+</html>

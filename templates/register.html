@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="close-icon">&times;</div>
+        <h2>Sign up</h2>
+
+        {% if msg %}
+            <div class="alert alert-{{ msg_type }}">{{ msg }}</div>
+        {% endif %}
+
+        <form action="{{ url_for('register') }}" method="POST">
+            <div class="input-row" style="padding-left: 0;">
+                <input type="text" name="name" required placeholder="Give your name" style="width: 100%; border: none; padding: 12px 15px; outline: none;">
+            </div>
+
+            <div class="input-row">
+                <div class="country-code">BD+880</div>
+                <input type="text" name="phone" required placeholder="Please enter your phone number">
+            </div>
+
+            <div class="input-row select-row">
+                <select name="role" required>
+                    <option value="" disabled selected>Select your role</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Staff">Staff</option>
+                    <option value="User">User</option>
+                </select>
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">By creating and/or using your account, you agree to our <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</label>
+            </div>
+
+            <button type="submit" class="btn-orange">Send code via SMS</button>
+        </form>
+
+        <div class="switch-auth">
+            Already have an account? <a href="{{ url_for('login') }}">Log in Now</a>
+        </div>
+    </div>
+
+</body>
+</html>

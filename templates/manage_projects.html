@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Reports & Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+    <main class="main-container" style="padding: 30px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>2. Project Reports & Summary</h2>
+            <a href="{{ url_for('add_project') }}" class="nav-btn" style="background:#f97316; padding:10px 15px; color:#fff; text-decoration:none; border-radius:5px; font-weight:bold;">+ Add New Project</a>
+        </div>
+
+        <section class="table-wrapper">
+            <div class="responsive-scroll">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8fafc; text-align: left;">
+                            <th>Project Details</th>
+                            <th>1. Service Type</th>
+                            <th>2.1.1 Materials Budget</th>
+                            <th>2.1.2 Labor Cost</th>
+                            <th>Total Cost (Budget + Labor)</th>
+                            <th>2.2 Expected Revenue</th>
+                            <th>2.3 Progress Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if projects %}
+                            {% for project in projects %}
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 12px;">
+                                    <strong>{{ project.project_name }}</strong><br>
+                                    <small style="color: #64748b;">Material: {{ project.material_name or 'N/A' }}</small>
+                                </td>
+                                <td style="padding: 12px;">{{ project.service_type }}</td>
+                                <td style="padding: 12px;">৳ {{ "{:,.2f}".format(project.material_budget|float) }}</td>
+                                <td style="padding: 12px;">৳ {{ "{:,.2f}".format(project.labor_cost|float) }}</td>
+                                <td style="padding: 12px; font-weight: bold;">
+                                    ৳ {{ "{:,.2f}".format((project.material_budget|float) + (project.labor_cost|float)) }}
+                                </td>
+                                <td style="padding: 12px; color: #16a34a; font-weight: bold;">
+                                    ৳ {{ "{:,.2f}".format(project.expected_revenue|float) }}
+                                </td>
+                                <td style="padding: 12px;">
+                                    {% if project.progress_status == 'Completed' %}
+                                        <span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">Completed</span>
+                                    {% elif project.progress_status == 'In Progress' %}
+                                        <span style="background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">In Progress</span>
+                                    {% else %}
+                                        <span style="background: #f1f5f9; color: #475569; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">{{ project.progress_status }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">No projects found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <p><a href="{{ url_for('index') }}" style="color:#f97316; font-weight:bold; text-decoration:none;">← Back to Main Dashboard</a></p>
+    </main>
+</body>
+</html>

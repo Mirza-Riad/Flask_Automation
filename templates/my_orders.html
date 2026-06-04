@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Purchase Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <nav class="top-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background: #fff; border-bottom: 1px solid #e2e8f0;">
+        <div class="nav-brand" style="font-size: 22px; font-weight: 700; color: #f97316;">StockManager</div>
+        <div class="nav-menu">
+            <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+            <a href="{{ url_for('my_orders') }}" class="nav-link active">My Orders</a>
+            <a href="{{ url_for('logout') }}" class="nav-link" style="color: #b91c1c;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-container" style="padding: 20px;">
+        <header class="page-title">
+            <h1>My Purchase History</h1>
+        </header>
+
+        <section class="table-wrapper">
+            <div class="table-title" style="font-weight: bold; margin-bottom: 10px;">Order Updates & Staff Feedback</div>
+            <div class="responsive-scroll">
+                <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse; border:1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background:#f1f5f9;">
+                            <th>Order ID</th>
+                            <th>Item Code</th>
+                            <th>Item Name</th>
+                            <th>Qty</th>
+                            <th>Total Price</th>
+                            <th>Order Status</th>
+                            <th>Message From Staff</th>
+                            <th>Purchase Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {# ডাটা লুপ করে দেখানোর কোডটি ফিক্স করা হয়েছে #}
+                        {% if orders %}
+                            {% for order in orders %}
+                            <tr>
+                                <td>#{{ order.id }}</td>
+                                <td>{{ order.item_code }}</td>
+                                <td>{{ order.item_name }}</td>
+                                <td>{{ order.quantity }}</td>
+                                <td>৳ {{ "{:,.2f}".format(order.total_price|float) }}</td>
+                                <td>
+                                    {% if order.status == 'Pending' %}
+                                        <span style="background: #fef3c7; color: #d97706; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 13px;">Pending</span>
+                                    {% else %}
+                                        <span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 13px;">Processed</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if order.staff_note %}
+                                        <span style="color: #1e293b; font-style: italic;">{{ order.staff_note }}</span>
+                                    {% else %}
+                                        <span style="color: #94a3b8; font-size: 13px;">No feedback yet</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ order.purchase_date or 'N/A' }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" style="text-align:center; padding:20px; color:#64748b;">You haven't ordered anything yet.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

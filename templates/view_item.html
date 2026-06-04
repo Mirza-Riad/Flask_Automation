@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Item Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/view_item.css') }}">
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-brand">StockManager</div>
+        <div class="nav-menu">
+            <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+            {# Admin বা Staff হলে নিউ আইটেম বাটন দেখাবে #}
+            {% if session.role in ['Admin', 'Staff'] %}
+                <a href="{{ url_for('add_item') }}" class="nav-btn">Add New Item</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="view-container">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h2>Product Profile</h2>
+                <span class="code-tag">{{ item.item_code }}</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box full-width">
+                    <label>Item Name</label>
+                    <p class="item-title">{{ item.item_name }}</p>
+                </div>
+                <div class="info-box">
+                    <label>Category</label>
+                    <p><span class="badge">{{ item.category or 'General' }}</span></p>
+                </div>
+                <div class="info-box">
+                    <label>Current Stock</label>
+                    <p class="highlight-qty">{{ item.quantity }} {{ item.unit_type }}</p>
+                </div>
+
+                {# শুধু Admin এবং Staff-রা ক্রয়ের দাম দেখতে পারবে #}
+                {% if session.role in ['Admin', 'Staff'] %}
+                    <div class="info-box">
+                        <label>Purchase Price</label>
+                        <p>৳ {{ "{:,.2f}".format(item.purchase_price|float) }}</p>
+                    </div>
+                {% endif %}
+
+                <div class="info-box">
+                    <label>Sale Price</label>
+                    <p>৳ {{ "{:,.2f}".format(item.sale_price|float) }}</p>
+                </div>
+
+                {# শুধু Admin এবং Staff-রা সাপ্লায়ার এবং ডেট দেখতে পারবে #}
+                {% if session.role in ['Admin', 'Staff'] %}
+                    <div class="info-box">
+                        <label>Supplier</label>
+                        <p>{{ item.supplier_name or 'N/A' }}</p>
+                    </div>
+                    <div class="info-box">
+                        <label>Stock Entry Date</label>
+                        <p>{{ item.stock_date or 'N/A' }}</p>
+                    </div>
+                {% endif %}
+
+                <div class="info-box full-width">
+                    <label>Description & Technical Notes</label>
+                    <p class="desc-text">{{ item.description or 'No additional notes provided for this item.' }}</p>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                {# Admin বা Staff হলে সরাসরি এডিট করার বাটন পাবে #}
+                {% if session.role in ['Admin', 'Staff'] %}
+                    <a href="{{ url_for('update_item', item_id=item.id) }}" class="btn-edit-main">Edit Details</a>
+                {% elif session.role == 'User' %}
+                    {# সাধারণ ইউজার হলে সরাসরি এই পেজ থেকেও Buy Now করতে পারবে #}
+                    <a href="{{ url_for('purchase', item_id=item.id) }}" class="btn-edit-main" style="background: #16a34a; color: white;">Buy Now</a>
+                {% endif %}
+                <a href="{{ url_for('index') }}" class="btn-back">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

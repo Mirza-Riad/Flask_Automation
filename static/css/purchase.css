@@ -1,0 +1,403 @@
+/* purchase.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #2d3748;
+}
+
+/* নেভিগেশন */
+.top-nav {
+    background: #ffffff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nav-brand {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f97316; /* Daraz Orange Accent */
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.user-badge {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* মেইন র‍্যাপার */
+.main-wrapper {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.purchase-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+}
+
+/* বাম কলাম - প্রোডাক্ট */
+.product-details-column {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.category-path {
+    font-size: 13px;
+    color: #718096;
+    text-transform: uppercase;
+}
+
+.product-title {
+    font-size: 24px;
+    color: #1a202c;
+    margin: 8px 0 15px 0;
+    font-weight: 700;
+}
+
+.meta-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.item-code-tag {
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #475569;
+    font-weight: 500;
+}
+
+.stock-status {
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.promo-banner {
+    background: linear-gradient(90deg, #f97316 0%, #ff9244 100%);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+
+.banner-text {
+    font-weight: 700;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+.banner-sub {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.price-container {
+    margin-bottom: 20px;
+}
+
+.currency-symbol {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f97316;
+}
+
+.sale-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #f97316;
+}
+
+.unit-text {
+    color: #a0aec0;
+    font-size: 16px;
+}
+
+.spec-list {
+    font-size: 14px;
+    color: #4a5568;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    margin: 25px 0;
+}
+
+/* কোয়ান্টিটি সিলেক্টর */
+.quantity-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.section-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #718096;
+}
+
+.qty-picker {
+    display: flex;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.qty-btn {
+    background: #f8fafc;
+    border: none;
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #64748b;
+}
+
+.qty-btn:hover {
+    background: #e2e8f0;
+}
+
+.qty-picker input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+}
+
+/* হাইড স্পিন বাটন ওল্ড ব্রাউজার */
+.qty-picker input::-webkit-outer-spin-button,
+.qty-picker input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* অ্যাকশন বাটন */
+.action-buttons-row {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-buy {
+    background: #26abd4; /* Daraz Buy Now Button */
+    color: white;
+}
+
+.btn-buy:hover {
+    background: #1da1c9;
+}
+
+.btn-cart {
+    background: #f97316;
+    color: white;
+}
+
+.btn-cart:hover {
+    background: #ea580c;
+}
+
+/* ডান কলাম - চেকআউট */
+.checkout-options-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.checkout-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.box-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+.box-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.input-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.checkout-box textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    resize: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.checkout-box textarea:focus {
+    border-color: #26abd4;
+}
+
+.delivery-hint {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+/* পেমেন্ট রেডিও টাইলস */
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-radio input {
+    display: none;
+}
+
+.radio-tile {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.payment-radio input:checked + .radio-tile {
+    border-color: #f97316;
+    background: #fff7ed;
+}
+
+.radio-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* অর্ডার সামারি */
+.summary-box {
+    background: #fff;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.summary-box hr {
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    margin: 15px 0;
+}
+
+.total-row {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.final-total {
+    color: #f97316;
+    font-size: 20px;
+}
+
+/* নোটিফিকেশন অ্যালার্ট */
+.alert {
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.alert-success {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+/* রেসপনসিভ মোবাইল লেআউট */
+@media (max-width: 768px) {
+    .purchase-grid {
+        grid-template-columns: 1fr;
+    }
+    .top-nav {
+        padding: 15px;
+    }
+}

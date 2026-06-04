@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase - {{ product.item_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/purchase.css') }}">
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-brand">StockManager</div>
+        <div class="nav-menu">
+            <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+            <span class="user-badge">: </span>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        {% if message %}
+            <div class="alert {{ message_class }}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form action="{{ url_for('purchase', item_id=product.id) }}" method="POST" id="purchaseForm">
+            <div class="purchase-grid">
+                
+                <div class="product-details-column">
+                    <span class="category-path">Category: </span>
+                    <h1 class="product-title">{{ product.item_name }}</h1>
+                    
+                    <div class="meta-row">
+                        <span class="item-code-tag">Code: {{ product.item_code }}</span>
+                        <span class="stock-status">
+                            In Stock: <strong>{{ product.quantity }} {{ product.unit_type }}</strong>
+                        </span>
+                    </div>
+
+                    <div class="promo-banner">
+                        <span class="banner-text">SYSTEM CHECKOUT MODE</span>
+                        <span class="banner-sub">Stock deduction automated</span>
+                    </div>
+
+                    <div class="price-container">
+                        <span class="currency-symbol">৳</span>
+                        <span class="sale-price" id="unitPrice">{{ '{:,.2f}'.format(product.sale_price|float) }}</span>
+                        <span class="unit-text">/ {{ product.unit_type }}</span>
+                    </div>
+
+                    <div class="spec-list">
+                        <p><strong>Description:</strong> </p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="quantity-section">
+                        <label class="section-label">Quantity</label>
+                        <div class="qty-picker">
+                            <button type="button" class="qty-btn" id="minusBtn">-</button>
+                            <input type="number" name="quantity" id="qtyInput" value="1" min="1" max="{{ product.quantity }}">
+                            <button type="button" class="qty-btn" id="plusBtn">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons-row">
+                        <button type="submit" name="place_order" class="btn btn-buy">Buy Now</button>
+                        <a href="{{ url_for('index') }}" class="btn btn-cart">Back to Stock</a>
+                    </div>
+                </div>
+
+                <div class="checkout-options-column">
+                    
+                    <div class="checkout-box">
+                        <div class="box-header">
+                            <span class="icon">📍</span>
+                            <h3>Delivery Options</h3>
+                        </div>
+                        <div class="box-body">
+                            <label class="input-label">Shipping Address *</label>
+                            <textarea name="address" required placeholder="Enter full delivery address here..."></textarea>
+                            <p class="delivery-hint">Standard Internal System Delivery</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-box">
+                        <div class="box-header">
+                            <span class="icon">💳</span>
+                            <h3>Payment Method</h3>
+                        </div>
+                        <div class="box-body">
+                            <div class="payment-options">
+                                <label class="payment-radio">
+                                    <input type="radio" name="payment_method" value="COD" checked>
+                                    <span class="radio-tile">
+                                        <span class="radio-label">Cash on Delivery</span>
+                                    </span>
+                                </label>
+
+                                <label class="payment-radio">
+                                    <input type="radio" name="payment_method" value="bKash/Nagad">
+                                    <span class="radio-tile">
+                                        <span class="radio-label">bKash / Nagad</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-box summary-box">
+                        <div class="box-header">
+                            <h3>Total Amount</h3>
+                        </div>
+                        <div class="box-body">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span>৳ <span id="subtotalVal">{{ '{:,.2f}'.format(product.sale_price|float) }}</span></span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping Fee</span>
+                                <span>৳ 0.00</span>
+                            </div>
+                            <hr>
+                            <div class="summary-row total-row">
+                                <span>Total Payment</span>
+                                <span class="final-total">৳ <span id="totalVal">{{ '{:,.2f}'.format(product.sale_price|float) }}</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const unitPrice = {{ product.sale_price }};
+        const maxStock = {{ product.quantity }};
+        const qtyInput = document.getElementById('qtyInput');
+        const plusBtn = document.getElementById('plusBtn');
+        const minusBtn = document.getElementById('minusBtn');
+        const subtotalVal = document.getElementById('subtotalVal');
+        const totalVal = document.getElementById('totalVal');
+
+        function updatePrice() {
+            let qty = parseInt(qtyInput.value) || 1;
+            if(qty > maxStock) qty = maxStock;
+            if(qty < 1) qty = 1;
+            qtyInput.value = qty;
+
+            let total = unitPrice * qty;
+            let formattedTotal = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            
+            subtotalVal.innerText = formattedTotal;
+            totalVal.innerText = formattedTotal;
+        }
+
+        plusBtn.addEventListener('click', () => {
+            if(parseInt(qtyInput.value) < maxStock) {
+                qtyInput.value = parseInt(qtyInput.value) + 1;
+                updatePrice();
+            }
+        });
+
+        minusBtn.addEventListener('click', () => {
+            if(parseInt(qtyInput.value) > 1) {
+                qtyInput.value = parseInt(qtyInput.value) - 1;
+                updatePrice();
+            }
+        });
+
+        qtyInput.addEventListener('input', updatePrice);
+    </script>
+</body>
+</html>

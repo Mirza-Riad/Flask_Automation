@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Stock Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/update_item.css') }}">
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-brand">StockManager</div>
+        <div class="nav-menu">
+            <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+            <a href="{{ url_for('add_item') }}" class="nav-btn">Add New Item</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <div class="card-form shadow">
+            <div class="form-title-block">
+                <h2>Edit Stock Item</h2>
+                <p>Modify the fields below to update item details</p>
+            </div>
+
+            {% if alert_msg %}
+                <div class="alert alert-{{ alert_type }}">
+                    {{ alert_msg }}
+                </div>
+            {% endif %}
+
+            <form action="{{ url_for('update_item', item_id=item.id) }}" method="POST">
+                <div class="input-grid">
+                    <div class="field-box span-all">
+                        <label>Item Name *</label>
+                        <input type="text" name="item_name" value="{{ item.item_name }}" required>
+                    </div>
+
+                    <div class="field-box">
+                        <label>Item Code / Model *</label>
+                        <input type="text" name="item_code" value="{{ item.item_code }}" required>
+                    </div>
+
+                    <div class="field-box">
+                        <label>Category</label>
+                        <input type="text" name="category" value="{{ item.category }}">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Stock Quantity *</label>
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="0" required>
+                    </div>
+
+                    <div class="field-box">
+                        <label>Unit Type</label>
+                        <input type="text" name="unit_type" value="{{ item.unit_type }}">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Purchase Price (BDT) *</label>
+                        <input type="number" name="purchase_price" value="{{ item.purchase_price }}" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="field-box">
+                        <label>Sale Price (BDT) *</label>
+                        <input type="number" name="sale_price" value="{{ item.sale_price }}" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="field-box">
+                        <label>Supplier Name</label>
+                        <input type="text" name="supplier_name" value="{{ item.supplier_name }}">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Stock Date</label>
+                        <input type="date" name="stock_date" value="{{ item.stock_date }}">
+                    </div>
+
+                    <div class="field-box span-all">
+                        <label>Item Notes & Description</label>
+                        <textarea name="description">{{ item.description }}</textarea>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="save-btn">Update Product</button>
+                    <a href="{{ url_for('index') }}" class="back-btn">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

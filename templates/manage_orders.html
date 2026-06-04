@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <nav class="top-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background: #fff; border-bottom: 1px solid #e2e8f0;">
+        <div class="nav-brand" style="font-size: 22px; font-weight: 700; color: #f97316;">StockManager (Staff Area)</div>
+        <div class="nav-menu">
+            <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+            <a href="{{ url_for('manage_orders') }}" class="nav-link active">Manage Orders</a>
+            <a href="{{ url_for('logout') }}" class="nav-link" style="color: #b91c1c;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <header class="page-title">
+            <h1>Customer Purchase Requests</h1>
+        </header>
+
+        <section class="table-wrapper">
+            <div class="table-title">Inbound System Orders</div>
+            <div class="responsive-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product Info</th>
+                            <th>Qty</th>
+                            <th>Total Price</th>
+                            <th>Address & Payment</th>
+                            <th>Status</th>
+                            <th>Staff Feedback Note</th>
+                            <th style="text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if orders %}
+                            {% for order in orders %}
+                            <tr>
+                                <td>#{{ order.id }}</td>
+                                <td>
+                                    <strong>{{ order.user_name }}</strong><br>
+                                    <span style="font-size: 11px; color: #64748b;">@{{ order.username }}</span>
+                                </td>
+                                <td>
+                                    <strong>{{ order.item_name }}</strong><br>
+                                    <span style="font-size: 11px; color: #64748b;">Code: {{ order.item_code }}</span>
+                                </td>
+                                <td>{{ order.quantity }}</td>
+                                <td>৳ {{ "{:,.2f}".format(order.total_price|float) }}</td>
+                                <td>
+                                    <span style="font-size: 12px;">{{ order.address }}</span><br>
+                                    <small style="color: #0284c7; font-weight: bold;">{{ order.payment_method }}</small>
+                                </td>
+                                <td>
+                                    {% if order.status == 'Pending' %}
+                                        <span style="background: #fef3c7; color: #d97706; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">Pending</span>
+                                    {% elif order.status == 'Approved' %}
+                                        <span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">Approved</span>
+                                    {% else %}
+                                        <span style="background: #fee2e2; color: #dc2626; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;">{{ order.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {{ order.feedback if order.feedback else 'No feedback yet' }}
+                                </td>
+                                <td style="min-width: 220px; padding: 10px;">
+                                    <form action="{{ url_for('manage_orders') }}" method="POST" style="display: flex; flex-direction: column; gap: 5px;">
+                                        <input type="hidden" name="update_order" value="1">
+                                        <input type="hidden" name="order_id" value="{{ order.id }}">
+                                        <input type="text" name="staff_note" placeholder="Write feedback note..." value="{{ order.feedback if order.feedback else '' }}" style="padding: 5px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                                        <div style="display: flex; gap: 5px;">
+                                            <button type="submit" name="status" value="Approved" style="flex: 1; background: #16a34a; color: white; border: none; padding: 5px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer;">Approve</button>
+                                            <button type="submit" name="status" value="Rejected" style="flex: 1; background: #dc2626; color: white; border: none; padding: 5px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer;">Reject</button>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="9" style="text-align: center; padding: 20px; color: #64748b;">No purchase requests found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

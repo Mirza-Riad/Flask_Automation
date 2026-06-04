@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Stock Item</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add_item.css') }}">
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-brand">StockManager</div>
+        <div class="nav-menu">
+            <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+            <a href="{{ url_for('add_item') }}" class="nav-btn active">Add New Item</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <div class="card-form shadow">
+            <div class="form-title-block">
+                <h2>Product Stock Registration</h2>
+                <p>Input new inventory details accurately below</p>
+            </div>
+
+            
+            {% if alert_msg %}
+                <div class="alert alert-{{ alert_type }}">
+                    {{ alert_msg }}
+                </div>
+            {% endif %}
+
+            <form action="{{ url_for('add_item') }}" method="POST">
+                <div class="input-grid">
+                    <div class="field-box span-all">
+                        <label>Item Name *</label>
+                        <input type="text" name="item_name" required placeholder="e.g., Delta DVP-14SS PLC">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Item Code / Model *</label>
+                        <input type="text" name="item_code" required placeholder="e.g., PLC-DVP14">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Category</label>
+                        <input type="text" name="category" placeholder="e.g., PLC, HMI, VFD">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Initial Stock Quantity *</label>
+                        <input type="number" name="quantity" min="0" required placeholder="0">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Unit Type</label>
+                        <input type="text" name="unit_type" placeholder="e.g., pcs, meter, set">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Purchase Price (BDT) *</label>
+                        <input type="number" name="purchase_price" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Sale Price (BDT) *</label>
+                        <input type="number" name="sale_price" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Supplier Name</label>
+                        <input type="text" name="supplier_name" placeholder="Company or Vendor Name">
+                    </div>
+
+                    <div class="field-box">
+                        <label>Stock Date</label>
+                        <input type="date" name="stock_date" value="{{ today }}">
+                    </div>
+
+                    <div class="field-box span-all">
+                        <label>Item Notes & Description</label>
+                        <textarea name="description" rows="3" placeholder="Write specific specifications here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="save-btn">Save Product</button>
+                    <a href="{{ url_for('index') }}" class="back-btn">Go to Dashboard</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
